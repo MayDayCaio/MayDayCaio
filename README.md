@@ -2,12 +2,6 @@
 
 ### Fundador e programador full-stack de **[SinSin](https://github.com/MayDayCaio)** — modernizando lava-jatoses de carros para o século 21 🚗
 
-<div>
-  <a href="https://github.com/MayDayCaio">
-    <img height="180em" src="https://github-readme-stats.vercel.app/api?username=MayDayCaio&show_icons=true&theme=dracula&include_all_commits=true&count_private=true"/>
-  </a>
-</div>
-
 ---
 
 <div style="display: inline_block"><br>
