@@ -1,97 +1,68 @@
-# Bem-vindo(a) ao perfil do Caio Silva 👋
+# Caio Silva
 
-### Fundador e programador full-stack de **[SinSin](https://github.com/MayDayCaio)** — modernizando lava-jatoses de carros para o século 21 🚗
+**English** · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
----
+<p align="center"><img src="assets/banner.svg" alt="A circuit board with a chip labeled Caio Silva, wired to a chain of App, API, Edge and PLC" width="100%"></p>
 
-<div style="display: inline_block"><br>
-<h2>Stack principal (SinSin):</h2>
+Full-stack developer who also goes down to the hardware: from the app people use, through the API and the edge device, to the PLC relay that switches a real machine. Brazilian, living in Spain.
 
-<!-- Backend / Infra -->
-<img align="center" alt="Python" height="30" width="40" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" />
-<img align="center" alt="NodeJS" height="30" width="40" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" />
-<img align="center" alt="Typescript" height="30" width="40" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" />
-<img align="center" alt="PostgreSQL" height="30" width="40" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" />
-<img align="center" alt="Docker" height="30" width="40" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" />
+I take old processes and make them actually modern. When the problem isn't in the code, it's on the board, and I go down there.
 
-<!-- Frontend -->
-<img align="center" alt="Angular" height="30" width="40" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg" />
-<img align="center" alt="HTML5" height="30" width="40" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg">
-<img align="center" alt="CSS3" height="30" width="40" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg">
-<img align="center" alt="JavaScript" height="30" width="40" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-plain.svg">
+## SinSin
 
-<!-- IoT / Automação -->
-<img align="center" alt="RaspberryPi" height="30" width="40" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/raspberrypi/raspberrypi-original.svg" />
-<img align="center" alt="Git" height="30" width="40" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"/>
-</div>
+*Founder · In production*
 
-### Para mais contato me segue nas redes abaixo!
+A multi-tenant SaaS with an IoT edge for self-service car washes. I founded and built it, and it runs in production at several sites in Spain. The code is private, so here is how it works.
 
-<div>
-  <a href="https://instagram.com/mayday_caio" target="_blank"><img src="https://img.shields.io/badge/-Instagram-%23E4405F?style=for-the-badge&logo=instagram&logoColor=white" target="_blank"></a>
-  <a href="mailto:caiofabriciodearaujosilva@gmail.com"><img src="https://img.shields.io/badge/-Gmail-%23333?style=for-the-badge&logo=gmail&logoColor=white" target="_blank"></a>
-</div>
+### How it works
 
----
+```text
+app + web panel ↔ API ↔ MQTT
+  ↔ Edge ↔ Modbus ↔ PLC
+```
 
-## Sobre mim
+- **Box**: my own board in each wash bay, with the coin acceptor, buttons, relays and an LCD. I write its firmware. It talks MQTT to the edge on the local network.
+- **Edge**: a mini PC inside the car wash, running Python 3.12. It is the brain: it keeps the balance, the timings and the wash programs locally, and drives a PLC with 30 relays over Modbus TCP.
+- **Cloud**: a VPS running a Mosquitto MQTT broker with per-role access control, a Laravel 11 API, a React + Vite PWA (owner panel, customer app, kiosk) and Postgres with Supabase Auth. It records revenue, sends commands (app credits, updates) and serves the multi-company panel.
 
-Sou um desenvolvedor de software com experiência em programação, automação e eletrônica. Apaixonado por tecnologia, estou sempre em busca de novos desafios.
+### Design rules
 
-O que me move é **pegar processos antigos e fazê-los inovar de verdade** — quando o problema não está no código, está na placa, e eu desço até lá.
+- If the internet goes down, the car wash keeps working. Tickets wait in an offline queue at the edge and are sent again when the connection returns.
+- Every change goes through a branch and its tests before main. The server takes main with a fast-forward-only merge. Nothing is edited in production.
+- Edges update remotely. The edge itself refuses the update while any machine is in use.
+- No secrets in the repository. Each edge authenticates with its own token.
 
-## 🚗 SinSin
+### What it does
 
-### Visão geral
-A SinSin nasceu de uma observação simples: **falta inovação no mercado de lava-jatos de carros**. É um setor que parou no tempo, com máquinas presas a fichas, moedas e tempo na marra. Eu enxerguei a oportunidade de automatizar e modernizar tudo isso — e construir um produto que leva o lava-jatos para o século 21.
+**For customers**
 
-### O que a SinSin oferece
+- Pay at the bay with coins, tokens, card or the app.
+- Top up the app by card, Google Pay, Apple Pay or Bizum, and earn bonus credit on every top-up.
+- Pick a wash program and the system sets the time for each stage.
 
-**Para o cliente:**
-- Recarregar crédito pela aplicação com **cartão, Google Pay, Apple Pay e Bizum** — sem depender de moedas ou fichas.
-- **Ganhar créditos** a cada recarga, como bônus de fidelização.
-- **Códigos promocionais** e promoções esporádicas que chegam via notificação.
-- **Modo de lavagem automático**: o cliente escolhe um programa e o sistema aplica o tempo certo em cada etapa — sem precisar pensar em quanto tempo deixar em cada fase.
+**For owners**
 
-**Para o dono — 3 módulos completos:**
+- Follow the revenue from one multi-company panel.
+- Start any machine, and move a customer to another machine if one fails.
 
-- **Gestão:**
-  - Controle total dos ingressos.
-  - Colocar qualquer máquina em funcionamento (box, aspirador, etc.) — e se uma falhar, **trocar o cliente de máquina na hora**.
-  - Visão de todas as receitas, com **atualizações diárias via Telegram** e relatórios **quinzenais/mensais em PDF e Excel**.
+## UT61 Viewer
 
-- **Técnico:**
-  - Acompanhamento de **todos os sensores** do centro.
-  - Acesso a todas as notificações do lava-jatos.
-  - **Biblioteca técnica**: manuais operacionais, esquemas elétricos e programas preventivos.
-  - Suporte a **serviços preventivos** e auxílio na resolução de falhas.
+*Open source · macOS*
 
-- **Marketing:**
-  - **Analíticas** do negócio.
-  - **Anúncios nas telas** (equipamento opcional que mostra ao cliente em que programa está, saldo, etc.).
-  - **Cross-sell e up-sell**.
-  - **Notificações automáticas via WhatsApp** com promoções.
-  - Novos **códigos promocionais**.
-  - Acompanhamento de redes sociais, com **duas artes por semana**.
+[UT61 Viewer](https://github.com/MayDayCaio/ut61-viewer) is a native macOS app (Swift, SwiftUI) for live readings from UNI-T UT61B+/D+/E+ multimeters over USB. The official software only runs on Windows, so I built one for the Mac: live chart, statistics, hold and relative mode, alarms, menu bar reading, mini window and CSV export. Available in English, Spanish and Brazilian Portuguese.
 
-### Tecnologia
+## caiosilva.me
 
-A SinSin não é só um painel — é **automação física de ponta a ponta**:
+[caiosilva.me](https://caiosilva.me) is my website, in English, Spanish and Brazilian Portuguese. It follows SinSin's signal path from the coin to the cloud, with a simulated wash session where you can cut the internet.
 
-- **SinSin-Edge**: o cérebro da automação local. É ele quem cria os programas automáticos, altera os tempos e controla cada máquina a partir do estado dos sensores.
-- **CPUs SinSin**: o hardware encarregado por identificar o box e enviar toda interaçao do cliente para o edge.
-- **Modbus (PLC)**: o protocolo que liga o Edge ao PLC — abre e fecha os relés que comandam a máquina. O Edge decide, o Modbus executa.
-- Arquitetura **edge-to-cloud**: PLC ↔ Modbus ↔ Edge ↔ MQTT ↔ API ↔ painel web + aplicação.
+## Stack
 
-> Tudo é automatizável. Eu gosto de provar isso.
+Microcontroller firmware for my own boards · Python 3.12 · Modbus TCP · MQTT (Mosquitto) · Laravel 11 · React + Vite · Postgres · Supabase Auth · Swift · SwiftUI
 
----
+## Contact
 
-### Stack da SinSin
-PLC ↔ Modbus ↔ Edge ↔ MQTT ↔ API ↔ Painel web + app · Python · Node.js · Angular · TypeScript · Banco de dados
+Got a process that still runs on coins, paper or guesswork? Let's talk.
 
----
-
-## Contato
-
-📷 [Instagram: @mayday_caio](https://instagram.com/mayday_caio) · ✉️ caiofabriciodearaujosilva@gmail.com
+- Website: [caiosilva.me](https://caiosilva.me)
+- Instagram: [@mayday_caio](https://instagram.com/mayday_caio)
+- Email: [caiofabriciodearaujosilva@gmail.com](mailto:caiofabriciodearaujosilva@gmail.com)
