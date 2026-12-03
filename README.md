@@ -2,7 +2,7 @@
 
 **English** · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
-<p align="center"><img src="assets/banner.svg" alt="A circuit board with a chip labeled Caio Silva, wired to a chain of App, API, Edge and PLC" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="A circuit board with a chip labeled Caio F A Silva, wired to a chain of App, API, Edge and PLC" width="100%"></p>
 
 Full-stack developer who also goes down to the hardware: from the app people use, through the API and the edge device, to the PLC relay that switches a real machine. Brazilian, living in Spain.
 

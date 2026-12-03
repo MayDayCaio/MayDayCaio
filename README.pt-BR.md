@@ -2,7 +2,7 @@
 
 [English](README.md) · [Español](README.es.md) · **Português (Brasil)**
 
-<p align="center"><img src="assets/banner.svg" alt="Uma placa de circuito com um chip que leva o nome Caio Silva, conectado a uma cadeia de App, API, Edge e PLC" width="100%"></p>
+<p align="center"><img src="assets/banner.svg" alt="Uma placa de circuito com um chip que leva o nome Caio F A Silva, conectado a uma cadeia de App, API, Edge e PLC" width="100%"></p>
 
 Desenvolvedor full-stack que também desce até o hardware: do app que as pessoas usam, passando pela API e pelo dispositivo edge, até o relé do PLC que liga uma máquina de verdade. Brasileiro, moro na Espanha.
 
