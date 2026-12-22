@@ -51,13 +51,19 @@ app + web panel ↔ API ↔ MQTT
 
 [UT61 Viewer](https://github.com/MayDayCaio/ut61-viewer) is a native macOS app (Swift, SwiftUI) for live readings from UNI-T UT61B+/D+/E+ multimeters over USB. The official software only runs on Windows, so I built one for the Mac: live chart, statistics, hold and relative mode, alarms, menu bar reading, mini window and CSV export. Available in English, Spanish and Brazilian Portuguese.
 
+## Orla
+
+*Free · macOS · Private code*
+
+[Orla](https://orla.dustdevs.es/en/) is a native menu bar app that turns the edges of a Mac's trackpad into controls: volume on the right, brightness on the left, keyboard backlight at the top and music at the bottom. Double-tap a corner to open Claude or any app you choose, mute the sound or the microphone, or lock the screen. Slide two fingers over the top of a window to place it. The pointer stays still during the gesture and the trackpad taps back at every step. Written from scratch in Rust, with AppKit through objc2, and covered by 663 automated tests. It never connects to the internet: no accounts, no analytics, no updater. Available in English and Spanish, for Mac laptops with Apple silicon.
+
 ## caiosilva.me
 
 [caiosilva.me](https://caiosilva.me) is my website, in English, Spanish and Brazilian Portuguese. It follows SinSin's signal path from the coin to the cloud, with a simulated wash session where you can cut the internet.
 
 ## Stack
 
-Microcontroller firmware for my own boards · Python 3.12 · Modbus TCP · MQTT (Mosquitto) · Laravel 11 · React + Vite · Postgres · Supabase Auth · Swift · SwiftUI
+Microcontroller firmware for my own boards · Python 3.12 · Modbus TCP · MQTT (Mosquitto) · Laravel 11 · React + Vite · Postgres · Supabase Auth · Swift · SwiftUI · Rust · AppKit
 
 ## Contact
 
